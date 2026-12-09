@@ -640,6 +640,39 @@
       </button>
     </section>
 
+    <!-- Harness / AI Section -->
+    <section id="harness" class="section content-section">
+      <div class="ellipse-bg" aria-hidden="true">
+        <img :src="ellipseImage" alt="" class="ellipse-img" />
+      </div>
+      <div class="section-content">
+        <div class="text-content">
+          <h2 class="section-title scroll-reveal">{{ t.harness.title }}</h2>
+          <p class="section-subtitle scroll-reveal">{{ t.harness.subtitle }}</p>
+          <ul class="harness-logos">
+            <li
+              v-for="tool in harnessTools"
+              :key="tool.name"
+              class="harness-logo scroll-reveal"
+            >
+              <img :src="tool.logo" :alt="tool.name" />
+              <span>{{ tool.name }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <button
+        v-if="hasNextSection('harness')"
+        class="scroll-arrow-btn"
+        @click="scrollToNextSection"
+        :aria-label="t.aria.scrollNext"
+      >
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+    </section>
+
     <!-- A Day as Full Stack Section -->
     <section id="my-day" class="section content-section">
       <div class="ellipse-bg" aria-hidden="true">
@@ -733,6 +766,13 @@ import tubeImage from '../assets/Tube_Medium_Standing.png'
 import platonicImage from '../assets/Platonic_2_-_Dodeca.png'
 import notificationImage from '../assets/Notification.png'
 import ellipseImage from '../assets/Ellipse.png'
+import cursorLogo from '../assets/logos/cursor.svg'
+import claudeLogo from '../assets/logos/claude.svg'
+import t3CodeLogo from '../assets/logos/t3code.svg'
+import opencodeLogo from '../assets/logos/opencode.svg'
+import litellmLogo from '../assets/logos/litellm.svg'
+import ollamaLogo from '../assets/logos/ollama.svg'
+import langfuseLogo from '../assets/logos/langfuse.svg'
 
 // Language state
 const currentLanguage = ref('en')
@@ -846,6 +886,10 @@ const translations = {
       tools: 'Tools',
       ai: 'AI & Productivity'
     },
+    harness: {
+      title: 'AI, with a harness',
+      subtitle: 'How I use it, between the stack and the day'
+    },
     myDay: {
       title: 'A Day as Full Stack',
       subtitle: 'What a typical workday looks like',
@@ -879,6 +923,7 @@ const translations = {
       firstJob: 'First Job',
       softSkills: 'Soft Skills',
       myStack: 'My Stack',
+      harness: 'Harness',
       myDay: 'My Day',
       resizes: 'Resizes',
       closing: 'Thank you'
@@ -1008,6 +1053,10 @@ const translations = {
       tools: 'Herramientas',
       ai: 'IA y Productividad'
     },
+    harness: {
+      title: 'IA, con harness',
+      subtitle: 'Cómo la uso, entre el stack y el día'
+    },
     myDay: {
       title: 'Un día como Full Stack',
       subtitle: 'Cómo es un día típico de trabajo',
@@ -1041,6 +1090,7 @@ const translations = {
       firstJob: 'Primer trabajo',
       softSkills: 'Habilidades blandas',
       myStack: 'Mi Stack',
+      harness: 'Harness',
       myDay: 'Mi día',
       resizes: 'Resizes',
       closing: 'Gracias'
@@ -1067,6 +1117,16 @@ const translations = {
 
 // Computed translation helper
 const t = computed(() => translations[currentLanguage.value])
+
+const harnessTools = [
+  { name: 'Cursor', logo: cursorLogo },
+  { name: 'Claude', logo: claudeLogo },
+  { name: 't3 Code', logo: t3CodeLogo },
+  { name: 'OpenCode', logo: opencodeLogo },
+  { name: 'LiteLLM', logo: litellmLogo },
+  { name: 'Ollama', logo: ollamaLogo },
+  { name: 'Langfuse', logo: langfuseLogo }
+]
 
 // Toggle language function
 const toggleLanguage = () => {
@@ -1141,6 +1201,7 @@ const sections = computed(() => [
   { id: 'soft-skills', label: t.value.nav.softSkills },
   { id: 'resizes', label: t.value.nav.resizes },
   { id: 'my-stack', label: t.value.nav.myStack },
+  { id: 'harness', label: t.value.nav.harness },
   { id: 'my-day', label: t.value.nav.myDay },
   { id: 'closing', label: t.value.nav.closing }
 ])
@@ -3908,6 +3969,47 @@ onUnmounted(() => {
   height: 100%;
 }
 
+/* Harness / AI */
+#harness .text-content {
+  width: 100%;
+  max-width: 1100px;
+}
+
+.harness-logos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2.75rem 3rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  max-width: 760px;
+}
+
+.harness-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: 150px;
+}
+
+.harness-logo img {
+  height: 84px;
+  width: auto;
+  max-width: 128px;
+  object-fit: contain;
+}
+
+.harness-logo span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
 /* A Day as Full Stack Section */
 .day-timeline {
   position: relative;
@@ -4038,6 +4140,27 @@ onUnmounted(() => {
 
   .stack-category-title {
     font-size: 0.8rem;
+  }
+}
+
+/* Responsive: Harness */
+@media (max-width: 768px) {
+  .harness-logos {
+    gap: 1.75rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .harness-logo {
+    width: 92px;
+  }
+
+  .harness-logo img {
+    height: 46px;
+    max-width: 80px;
+  }
+
+  .harness-logo span {
+    font-size: 0.85rem;
   }
 }
 
