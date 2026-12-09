@@ -163,11 +163,11 @@ This starts a local server with the production build:
 
 ### Step 3: Deploy
 
-The `dist/` folder contains all files needed for deployment. Upload its contents to:
+Pushes to `main` run `.github/workflows/deploy.yml`. That workflow installs dependencies, runs `npm run build`, and publishes `dist/` to GitHub Pages:
 
-- **Static Hosting**: Netlify, Vercel, GitHub Pages
-- **Web Server**: Apache, Nginx
-- **CDN**: Cloudflare, AWS CloudFront
+https://albegosu.github.io/unir-masterclass-albertoglez/
+
+The site lives under the repository name, so the production build sets Vite `base` to `/unir-masterclass-albertoglez/`. Local `npm run dev` still serves `/`.
 
 ## 📁 Project Structure
 
@@ -190,6 +190,7 @@ unir-masterclass-albertoglez/
 │   ├── main.js                 # Application entry point
 │   └── style.css               # Global styles and font definitions
 │
+├── .github/workflows/deploy.yml # GitHub Pages deploy
 ├── index.html                   # HTML template
 ├── vite.config.js              # Vite configuration
 ├── package.json                 # Project dependencies and scripts
