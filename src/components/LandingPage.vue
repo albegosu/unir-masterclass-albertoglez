@@ -1902,7 +1902,7 @@ onUnmounted(() => {
 /* Chronometer */
 .chronometer {
   position: fixed;
-  bottom: 20px;
+  top: 20px;
   left: 20px;
   z-index: 1000;
   background: rgba(255, 255, 255, 0.9);
@@ -1910,14 +1910,14 @@ onUnmounted(() => {
   padding: 8px 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transform: scale(0.8);
-  transform-origin: bottom left;
+  transform-origin: top left;
 }
 
 /* Safe area for chronometer on mobile */
 @supports (bottom: max(0px)) {
   @media (max-width: 768px) {
     .chronometer {
-      bottom: max(15px, env(safe-area-inset-bottom));
+      top: max(15px, env(safe-area-inset-top));
       left: max(15px, env(safe-area-inset-left));
     }
   }
@@ -3881,7 +3881,7 @@ onUnmounted(() => {
   }
 
   .chronometer {
-    bottom: 15px;
+    top: 15px;
     left: 15px;
     padding: 6px 10px;
   }
