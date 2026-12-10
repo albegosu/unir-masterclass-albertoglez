@@ -649,6 +649,10 @@
         <div class="text-content">
           <h2 class="section-title scroll-reveal">{{ t.harness.title }}</h2>
           <p class="section-subtitle scroll-reveal">{{ t.harness.subtitle }}</p>
+          <p class="harness-note scroll-reveal">
+            <span class="harness-note-label">{{ t.harness.sovereignLabel }}</span>
+            {{ t.harness.sovereign }}
+          </p>
         </div>
         <ul class="harness-logos">
           <li
@@ -888,7 +892,9 @@ const translations = {
     },
     harness: {
       title: 'AI, with a harness',
-      subtitle: 'How I use it, between the stack and the day'
+      subtitle: 'How I use it, between the stack and the day',
+      sovereignLabel: 'EU sovereign',
+      sovereign: 'GPUs and models in Europe, so the end user stays shielded with their data.'
     },
     myDay: {
       title: 'A Day as Full Stack',
@@ -1055,7 +1061,9 @@ const translations = {
     },
     harness: {
       title: 'IA, con harness',
-      subtitle: 'Cómo la uso, entre el stack y el día'
+      subtitle: 'Cómo la uso, entre el stack y el día',
+      sovereignLabel: 'Soberanía europea',
+      sovereign: 'GPUs y modelos en Europa, para que el usuario final esté blindado con sus datos.'
     },
     myDay: {
       title: 'Un día como Full Stack',
@@ -3982,6 +3990,28 @@ onUnmounted(() => {
   width: auto;
   max-width: 460px;
   text-align: left;
+}
+
+#harness .section-subtitle {
+  margin-bottom: 1.75rem;
+}
+
+.harness-note {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #333;
+}
+
+.harness-note-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1a2e;
 }
 
 .harness-logos {
