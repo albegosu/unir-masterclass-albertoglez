@@ -649,17 +649,17 @@
         <div class="text-content">
           <h2 class="section-title scroll-reveal">{{ t.harness.title }}</h2>
           <p class="section-subtitle scroll-reveal">{{ t.harness.subtitle }}</p>
-          <ul class="harness-logos">
-            <li
-              v-for="tool in harnessTools"
-              :key="tool.name"
-              class="harness-logo scroll-reveal"
-            >
-              <img :src="tool.logo" :alt="tool.name" />
-              <span>{{ tool.name }}</span>
-            </li>
-          </ul>
         </div>
+        <ul class="harness-logos">
+          <li
+            v-for="tool in harnessTools"
+            :key="tool.name"
+            class="harness-logo scroll-reveal"
+          >
+            <img :src="tool.logo" :alt="tool.name" />
+            <span>{{ tool.name }}</span>
+          </li>
+        </ul>
       </div>
       <button
         v-if="hasNextSection('harness')"
@@ -3970,9 +3970,18 @@ onUnmounted(() => {
 }
 
 /* Harness / AI */
+#harness .section-content {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
 #harness .text-content {
-  width: 100%;
-  max-width: 1100px;
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 460px;
+  text-align: left;
 }
 
 .harness-logos {
@@ -3981,9 +3990,12 @@ onUnmounted(() => {
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-end;
+  align-self: center;
   gap: 2.75rem 3rem;
-  margin: 3rem 0 0;
+  margin: 0;
   padding: 0;
+  flex: 0 0 760px;
+  width: 760px;
   max-width: 760px;
 }
 
@@ -4144,10 +4156,24 @@ onUnmounted(() => {
 }
 
 /* Responsive: Harness */
+@media (max-width: 1100px) {
+  #harness .section-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .harness-logos {
+    margin-top: 2.5rem;
+    align-self: center;
+  }
+}
+
 @media (max-width: 768px) {
   .harness-logos {
     gap: 1.75rem 1.5rem;
-    margin-top: 2rem;
+    width: 100%;
+    max-width: 420px;
+    flex-basis: auto;
   }
 
   .harness-logo {
