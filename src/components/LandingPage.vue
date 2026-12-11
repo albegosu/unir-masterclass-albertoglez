@@ -759,7 +759,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
 import characterImage from '../assets/Gon_5_Standing_Outline0003.png'
 import profileImage from '../assets/Alberto González 1.png'
 import resizesLogo from '../assets/Resizes.png'
@@ -909,14 +909,14 @@ const translations = {
     },
     resizes: {
       subtitle: 'Where I work now',
-      description: 'A platform engineering company: tools and infrastructure so teams can ship without friction.',
+      description: 'Platform, inference in Europe, and an agent that works with what the company knows.',
       chat: [
         { type: 'question', text: 'What do you do at Resizes?' },
-        { type: 'answer', text: 'A bit of everything across the stack. Lately I\'ve been building an e-commerce platform for a client and Agentic AI, our infrastructure product.' },
-        { type: 'question', text: 'What\'s Agentic AI?' },
-        { type: 'answer', text: 'A conversational chat to control your infrastructure — you deploy, scale and monitor services just by talking to an agent.' },
-        { type: 'question', text: 'What tech do you use?' },
-        { type: 'answer', text: 'Vue 3 + Nuxt on the frontend, Node.js + PostgreSQL on the backend. We use Claude and Cursor daily — AI is part of the workflow, not a gimmick.' }
+        { type: 'answer', text: 'Platform. The base teams ship on: clusters, GitOps, and the path from a change to production.' },
+        { type: 'question', text: 'Where do the models run?' },
+        { type: 'answer', text: 'On our inference, in Europe. One gateway and the GPUs we operate, so a product calls a model and the data stays.' },
+        { type: 'question', text: 'What\'s Agentic?' },
+        { type: 'answer', text: 'The agent above both. It reads the platform and what the company knows, and it acts from there.' }
       ]
     },
     nav: {
@@ -1078,14 +1078,14 @@ const translations = {
     },
     resizes: {
       subtitle: 'Donde trabajo ahora',
-      description: 'Una empresa de platform engineering: herramientas e infraestructura para que los equipos desplieguen sin fricción.',
+      description: 'Platform, inferencia en Europa, y un agente que trabaja con lo que la empresa sabe.',
       chat: [
         { type: 'question', text: '¿Qué haces en Resizes?' },
-        { type: 'answer', text: 'Un poco de todo el stack. Últimamente construyo el e-commerce de un cliente y Agentic AI, nuestro producto de infraestructura.' },
-        { type: 'question', text: '¿Y qué es Agentic AI?' },
-        { type: 'answer', text: 'Un chat conversacional para controlar tu infraestructura — despliegas, escalas y monitorizas servicios simplemente hablando con un agente.' },
-        { type: 'question', text: '¿Qué tecnología usáis?' },
-        { type: 'answer', text: 'Vue 3 + Nuxt en el frontend, Node.js + PostgreSQL en el backend. Usamos Claude y Cursor a diario — la IA es parte del flujo de trabajo, no un adorno.' }
+        { type: 'answer', text: 'Platform. La base sobre la que despliegan los equipos: clústeres, GitOps y el camino de un cambio a producción.' },
+        { type: 'question', text: '¿Y los modelos?' },
+        { type: 'answer', text: 'En nuestra inferencia, en Europa. Una pasarela y las GPUs que operamos, para que un producto llame a un modelo y el dato se quede.' },
+        { type: 'question', text: '¿Y Agentic?' },
+        { type: 'answer', text: 'El agente encima de las dos. Lee la plataforma y lo que la empresa sabe, y actúa desde ahí.' }
       ]
     },
     nav: {
@@ -1481,27 +1481,6 @@ const startChatSequence = () => {
     elapsed += typingTime + readingTime
   })
 }
-
-// Keep the newest bubble in view when the chat overflows its max-height
-watch([visibleMessages, chatTyping], async () => {
-  await nextTick()
-  const el = chatContainer.value
-  if (!el) return
-  const maxScroll = el.scrollHeight - el.clientHeight
-  if (maxScroll <= 0) return
-  const bubbles = el.querySelectorAll('.chat-bubble')
-  const idx = Math.min(visibleMessages.value + (chatTyping.value ? 1 : 0), bubbles.length) - 1
-  const target = bubbles[idx]
-  if (!target) return
-  const bottom = target.offsetTop + target.offsetHeight
-  // Scroll just enough to reveal the bubble, never past the real content,
-  // and skip corrections too small to matter (avoids a pointless drop at
-  // the end when the chat overflows by only a few pixels)
-  const top = Math.min(bottom - el.clientHeight, maxScroll)
-  if (top - el.scrollTop > 12) {
-    el.scrollTo({ top, behavior: 'smooth' })
-  }
-})
 
 // ── Generative canvas (Simplex noise particle mesh) ──
 // Fixed to the viewport so the mesh lives behind every section; scroll
@@ -4456,6 +4435,7 @@ onUnmounted(() => {
   border-radius: 16px;
   font-size: 0.9rem;
   line-height: 1.55;
+  text-align: left;
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -4588,8 +4568,7 @@ onUnmounted(() => {
   max-width: 520px;
   width: 100%;
   margin-top: 0;
-  max-height: 70vh;
-  overflow-y: auto;
+  overflow: visible;
 }
 
 .chat-container-lg .chat-bubble {
@@ -4698,7 +4677,6 @@ onUnmounted(() => {
 
   .chat-container-lg {
     margin-top: 1.5rem;
-    max-height: 50vh;
   }
 
   .chat-container-lg .chat-bubble {
@@ -4711,8 +4689,8 @@ onUnmounted(() => {
   }
 
   .resizes-bottom-tagline {
-    bottom: 20px;
-    padding: 0 20px;
+    bottom: 76px;
+    padding: 0 24px;
   }
 
   .resizes-tagline-text {
